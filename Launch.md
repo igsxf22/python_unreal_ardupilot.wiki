@@ -1,3 +1,5 @@
+Launch in this order (SITL, Python, UE5) to avoid timeouts and errors.
+
 **1. Launch SITL**
  * From MissionPlanner, go to top left panel with icons [image here]
  * Click Simulation
