@@ -6,4 +6,4 @@ Pages:
 * [Launch](https://github.com/igsxf22/python_unreal_ardupilot/wiki/launch)
 * [Recipes](https://github.com/igsxf22/python_unreal_ardupilot/wiki/recipes)
 * [Common Issues](https://github.com/igsxf22/python_unreal_ardupilot/wiki/troubleshooting)
-* [Pawn Config](https://github.com/igsxf22/python_unreal_ardupilot/wiki/recipes)
+* [Pawn Config](https://github.com/igsxf22/python_unreal_ardupilot/wiki/vehicle-pawn-configs)
