@@ -1,53 +1,61 @@
 # Recipes - In work
 
+**NOTE:** All assets require the tcpRelay assets:
+  - bp_tcpRelay.uasset
+  - bpi_relay.uasset
 
 ### Vehicle with Cameras
 This project shows you how to use the actor as a Player pawn (view is linked the camera's in the player pawn, not the floating spectator camera).
-
-`bp_pythonPawn_Cameras` is equipped with three camera components, with are placed into a three-item array in its blueprint, by index:
-```
-0. FPV camera
-1. Chase camera
-2. Down camera
-```
-Passing a 0., 1., or 2. in the message out index 6 will active the appropriate camera and deactivate the others 
+The Bravo blueprint contains three camera components in a three-item array. The Message_Out from Python contains the index of the camera to activate/keep active at index 10.
 
 ```
-Components:
-script: examples/cycle_cameras.py
-uassets:
-  - bp_tcpRelay.uasset
-  - bpi_relay.uasset
-  - bp_pythonPawn_Cameras.uasset
+Vehicle: `assets/bp_pythonPawn_Bravo.uasset` 
+Script: `examples/cycle_cameras.py`
+Extras: None
 
-Message Out setup:
-active_camera_index = 0.0, 1.0, or 2.0 
-msg_out fields: '{x} {y} {z} {roll} {pitch} {yaw} {active_camera_index} {} ... '
+Description: Code cycles through the three cameras attached to pawn to show how to select different cameras.
+
+Cameras array by index:
+0. FPV camera  # Fixed-forward, 130 Degrees FOV, 16:9 
+1. Chase camera  # 3rd-Person camera behind the vehicle, 90 Degrees FOV, 16:9
+2. Down camera  # Fixed-down camera, 60 Degrees FOV, 16:9
+
+Message Out setup by index:
+[0:5] Platform x, y, z, roll, pitch, yaw degrees (-90 pitch is nadir, 0 is level, 90 is up)
+[6:9] Mount 0 roll, pitch, yaw degrees 
+[9] speed: vehicle.airspeed
+[10] camera_index: 0.0, 1.0, or 2.0
+[11] enable_tof_sensor: 0.0
+[12] tof_max_dist: 1000 (10 meters)
+[12:] Not used
+
+msg_out fields:
+ '{x} {y} {z} {roll} {pitch} {yaw} {m0_roll} {m0_pitch} {m0_yaw} {speed} {camera_idx} 0.0 1000... '
 
 Message In setup:
-msg_in fields: '0.0 0.0 0.0' (Not used)
+msg_in fields: 
+ '0.0 0.0 0.0' (Not used)
 ```
 
 ### Simulated Time-of-flight height sensor
-This project simulates a time-of-flight height sensor fixed to the bottom of the vehicle.
+This project uses the Bravo pawn to demonstrate a simulated a time-of-flight height sensor fixed to the bottom of the vehicle.
 
 ```
-Components:
-script: examples/tofHeight.py
-uassets: 
-   - bp_tcpRelay.uasset
-   - bpi_relay.uasset
-   - bp_pythonPawn_tofHeight.uasset
-   - bp_simpleFloor.uasset
+Vehicle: `assets/bp_pythonPawn_Bravo.uasset` 
+Script: examples/tofHeight.py
+Extras: `assets/bp_simpleFloor.uasset`
+
+Description: Script toggles tof_sensor on and off, and cycles through different max distance values
 
 Message Out setup:
 enable_tof = disabled 0.0, enabled 1.0, default 1.0
 tof_dist = max distance of the tof sensor, default is 1000.0 (10 meters)
-msg_out fields: '{x} {y} {z} {roll} {pitch} {yaw} {enable_tof} {tof_dist} ... '
+msg_out fields: '{x} {y} {z} {roll} {pitch} {yaw} {m0_roll} {m0_pitch} {m0_yaw} {speed} 1.0 {enable_tof} {tof_dist} ... '
 
 Message In setup:
 tof_value = cm from platform to the surface of first object that returns Hit events. If no hit, returns -1.0
-msg_in fields = '{tof_value} 0.0 0.0'
+msg_in fields: 
+ '{tof_value} 0.0 0.0'
 ```
 
 > The sensor is fixed to the bottom of the vehicle (-up vector of the pawn), but this won't be straight down while moving
