@@ -1,4 +1,4 @@
-# Basic Pawn
+# Basic Pawn - `bp_pythonPawn`
 The simplest bp_pythonPawn. 
 
 It receives a location x, y, z and rotation roll, pitch, yaw in the first six items of the message and
@@ -21,7 +21,7 @@ Sends floats_out to tcpRelay:
 floats_out = Three random floats between 0. and 1.
 ```
 
-# Bravo Pawn
+# Bravo Pawn - `bp_pythonPawn_Bravo`
 Extension of the basic pawn with the following features:
 - 3-Axis mount
 - Three cameras (FPV, gimbal, chase)
