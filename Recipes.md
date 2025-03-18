@@ -38,8 +38,9 @@ msg_in fields:
 ```
 
 ### Simulated Time-of-flight height sensor
-This project uses the Bravo pawn to demonstrate a simulated a time-of-flight height sensor fixed to the bottom of the vehicle.
+This project uses the Bravo pawn to demonstrate a simulated a time-of-flight height sensor fixed to the bottom of the vehicle. The simulated time-of-flight sensor is a line-trace that returns the distance to the first collision/hit-enabled surface in centimeters, or returns -1. if the sensor is disabled or the line trace did not strike an object. The sensor is enabled if index 11 is 1.0. The line trace default max-distance is set with index 12, default 1000 cm. 
 
+If you use the Bravo pawn as the Player pawn, it will default to using the 3rd person chase camera. You can also change the game mode to GameMode or FunctionalTestMode to use Spectator Camera as the player pawn.
 ```
 Vehicle: `assets/bp_pythonPawn_Bravo.uasset` 
 Script: examples/tofHeight.py
@@ -48,12 +49,19 @@ Extras: `assets/bp_simpleFloor.uasset`
 Description: Script toggles tof_sensor on and off, and cycles through different max distance values
 
 Message Out setup:
-enable_tof = disabled 0.0, enabled 1.0, default 1.0
-tof_dist = max distance of the tof sensor, default is 1000.0 (10 meters)
-msg_out fields: '{x} {y} {z} {roll} {pitch} {yaw} {m0_roll} {m0_pitch} {m0_yaw} {speed} 1.0 {enable_tof} {tof_dist} ... '
+[0:5] Platform x, y, z, roll, pitch, yaw degrees (-90 pitch is nadir, 0 is level, 90 is up)
+[6:9] Mount 0 roll, pitch, yaw degrees 
+[9] speed: vehicle.airspeed
+[10] camera_index: 0.0, 1.0, or 2.0
+[11] enable_tof = disabled 0.0, enabled 1.0, default 1.0
+[12] tof_dist = max distance of the tof sensor, default is 1000.0 (10 meters)
+
+msg_out fields: 
+ '{x} {y} {z} {roll} {pitch} {yaw} {m0_roll} {m0_pitch} {m0_yaw} {speed} 1.0 {enable_tof} {tof_dist} ... '
 
 Message In setup:
-tof_value = cm from platform to the surface of first object that returns Hit events. If no hit, returns -1.0
+[0] tof_value = cm from platform to the surface of first object that returns Hit events. If no hit, returns -1.0
+
 msg_in fields: 
  '{tof_value} 0.0 0.0'
 ```
