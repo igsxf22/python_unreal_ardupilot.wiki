@@ -5,6 +5,11 @@ It receives a location x, y, z and rotation roll, pitch, yaw in the first six it
 sets its World Location and Rotation every tick
 
 ```
+Components:
+- Forward Arrow (Root, hidden)
+  - Right, and up arrows (hidden)
+  - Static mesh
+
 Blueprint variables:
  - location (vector)
  - rotation (rotator)
@@ -29,6 +34,16 @@ Extension of the basic pawn with the following features:
 
 ```
 bp_pythonPawn_Bravo.uasset
+
+Components:
+- Forward Arrow (Root, hidden)
+  - Right, and up arrows (hidden)
+  - Static mesh (simpleF450 by default)
+  - FPV camera: Fixed forward, 130 degrees FOV, 16:9 
+    - Add chromatic aberration, motion blur, and film grain in Unreal, compress to JPG in Unreal for more realistic look
+  - Chase camera: Offset behind the vehicle and tilted slightly down, 90 degrees, 16:9
+  - Mount 0: A hidden arrow actor controlled by the Mount 0 rotator
+    - Gimbal camera: Camera parented to Mount 0 Arrow, 60 degrees, 16:9
 
 Variables:
 - Includes the main variables of the basic pawn
