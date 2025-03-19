@@ -37,8 +37,9 @@ msg_in fields:
  '0.0 0.0 0.0' (Not used)
 ```
 
-### Simulated Time-of-flight height sensor
+### Vehicle with simulated Time-of-flight height sensor
 This project uses the Bravo pawn to demonstrate a simulated a time-of-flight height sensor fixed to the bottom of the vehicle. The simulated time-of-flight sensor is a line-trace that returns the distance to the first collision/hit-enabled surface in centimeters, or returns -1. if the sensor is disabled or the line trace did not strike an object. The sensor is enabled if index 11 is 1.0. The line trace default max-distance is set with index 12, default 1000 cm. 
+> This would make a cool reinforcement learning agent and environment
 
 If you use the Bravo pawn as the Player pawn, it will default to using the 3rd person chase camera. You can also change the game mode to GameMode or FunctionalTestMode to use Spectator Camera as the player pawn.
 ```
