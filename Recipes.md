@@ -1,6 +1,6 @@
 # Recipes - In work
 
-**NOTE:** All assets require the tcpRelay assets:
+**NOTE:** All assets require the tcpRelay assets from https://github.com/igsxf22/python_unreal_relay
   - bp_tcpRelay.uasset
   - bpi_relay.uasset
 
